@@ -22,7 +22,7 @@ Builds the mediapipe graph module using cmake, conan, and allows conan packaging
 3. Compile the test
     ```bash
     # conan install dependencies, run only on first build
-    conan install . --build=missing -pr:h=docker/x86_gcc_profile
+    conan install . --build=missing -pr:h=docker/x86_gcc_profile -o gtk/*:version=3
     cd build
     cmake ..
     make -j 4

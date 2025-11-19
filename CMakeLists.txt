@@ -95,6 +95,7 @@ if(BUILD_PROTO_FILES)
             mediapipe/framework/formats/object_detection/*.proto
             mediapipe/framework/stream_handler/*.proto
             mediapipe/gpu/*.proto
+            mediapipe/calculators/*.proto
             mediapipe/calculators/internal/*.proto
             mediapipe/calculators/core/*.proto
             mediapipe/calculators/tflite/*.proto
@@ -102,6 +103,7 @@ if(BUILD_PROTO_FILES)
             mediapipe/calculators/util/*.proto
             mediapipe/calculators/video/*.proto
             mediapipe/util/*.proto
+            mediapipe/util/tracking/*.proto
             )
     SET(PROTO_META_BASE_DIR ${CMAKE_CURRENT_BINARY_DIR})
     LIST(APPEND PROTO_FLAGS -I${CMAKE_CURRENT_SOURCE_DIR})
@@ -211,3 +213,12 @@ if(BUILD_EXAMPLES)
   add_subdirectory(examples)
 endif()
 add_subdirectory(mediapipe)
+
+add_executable(hello_world hello_world.cc
+${PROJECT_SOURCE_DIR}/mediapipe/calculators/core/pass_through_calculator.cc)
+target_link_libraries(new_node PUBLIC 
+                          -Wl,--whole-archive 
+                          stream_handler)
+target_link_libraries(hello_world PUBLIC 
+                          -Wl,--no-whole-archive 
+                        graph)

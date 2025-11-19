@@ -85,7 +85,7 @@ class MediapieliteRecipe(ConanFile):
         self.folders.generators = f"build_{self.settings.os}"
 
     def requirements(self):
-        self.requires("abseil/20230125.1", visible=True)
+        self.requires("abseil/20230125.3", visible=True)
         self.requires("protobuf/3.21.12", visible=True)
         self.requires("glog/0.5.0", visible=True)
 
@@ -107,10 +107,10 @@ class MediapieliteRecipe(ConanFile):
                 },
             )
             self.test_requires("tensorflow-lite/2.10.0")
-            self.test_requires("cpuinfo/cci.20220228")
+            self.test_requires("cpuinfo/cci.20231129")
             self.test_requires("pybind11/2.10.1")
             self.test_requires("stb/cci.20220909")
-            self.test_requires("xz_utils/5.4.2")
+            self.test_requires("xz_utils/5.4.5")
             self.test_requires("benchmark/1.7.1")
             self.test_requires("libjpeg/9e")
             self.test_requires("eigen/3.4.0")
